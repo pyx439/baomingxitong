@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>思南六中自主招生数据管理后台</title>
+<!-- SheetJS库，生成标准.xlsx文件 -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Microsoft YaHei", sans-serif;
+}
+body {
+    background: #f5f8ff;
+    padding: 20px 12px;
+}
+/* 登录卡片样式 */
+.login-card {
+    max-width: 450px;
+    margin: 80px auto 0;
+    background: #fff;
+    padding: 38px 32px;
+    border-radius: 16px;
+    box-shadow: 0 3px 16px rgba(12, 66, 163, 0.1);
+}
+.login-card h2 {
+    text-align: center;
+    color: #0c4299;
+    margin-bottom: 28px;
+}
+.login-item {
+    margin-bottom: 22px;
+}
+.login-item label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 500;
+}
+.login-item input {
+    width: 100%;
+    height: 48px;
+    padding: 0 15px;
+    border: 1px solid #cad4e7;
+    border-radius: 9px;
+    font-size: 16px;
+}
+.login-submit {
+    width: 100%;
+    height: 54px;
+    background: #0c4299;
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    font-size: 18px;
+    cursor: pointer;
+}
+.login-error {
+    padding: 14px;
+    background: #fee8e8;
+    color: #b81f1f;
+    border-radius: 9px;
+    margin-bottom: 20px;
+    display: none;
+}
+.back-page {
+    text-align: center;
+    margin-top: 26px;
+    font-size: 14px;
+}
+.back-page a {
+    color: #0c4299;
+    text-decoration: none;
+}
+/* 后台主面板 */
+.admin-container {
+    max-width: 1450px;
+    margin: 0 auto;
+    display: none;
+}
+.top-operation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 26px;
+}
+.top-operation h2 {
+    color: #0c4299;
+}
+.btn-group {
+    display: flex;
+    gap: 14px;
+}
+.btn {
+    padding: 11px 22px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+.export-excel {
+    background: #02915b;
+    color: white;
+}
+.return-index {
+    background: #666;
+    color: white;
+}
+/* 分类统计卡片 */
+.stat-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 30px;
+}
+.stat-card {
+    background: white;
+    padding: 20px 24px;
+    border-radius: 12px;
+    min-width: 135px;
+    text-align: center;
+    box-shadow: 0 1px 10px rgba(0,0,0,0.06);
+}
+.stat-card h4 {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 8px;
+}
+.stat-card p {
+    font-size: 26px;
+    font-weight: bold;
+    color: #0c4299;
+}
+/* 报名数据表格 */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+th, td {
+    border: 1px solid #e1e8f5;
+    padding: 13px 8px;
+    text-align: center;
+    font-size: 14px;
+}
+th {
+    background: #0c4299;
+    color: white;
+}
+</style>
+</head>
+<body>
+<!-- 登录界面 -->
+<div class="login-card" id="loginBox">
+    <h2>自主招生后台管理登录</h2>
+    <div class="login-error" id="errTip"></div>
+    <div class="login-item">
+        <label>登录账号</label>
+        <input type="text" id="userAccount" value="思南县第六中学" readonly>
+    </div>
+    <div class="login-item">
+        <label>登录密码</label>
+        <!-- type="password" 密码全程隐藏，不显示明文 -->
+        <input type="password" id="userPwd" placeholder="请输入登录密码">
+    </div>
+    <button class="login-submit" id="loginBtn">登录数据后台</button>
+    <div class="back-page">
+        <a href="index.html">← 返回考生报名首页</a>
+    </div>
+</div>
+
+<!-- 后台数据管理面板 -->
+<div class="admin-container" id="adminPanel">
+    <div class="top-operation">
+        <h2>思南县第六中学 自主招生报名数据总后台</h2>
+        <div class="btn-group">
+            <button class="btn export-excel" id="downloadExcel">导出全部报名.xlsx文件</button>
+            <button class="btn return-index" onclick="location.href='index.html'">返回报名首页</button>
+        </div>
+    </div>
+    <!-- 人数统计卡片区域 -->
+    <div class="stat-wrapper" id="statBox"></div>
+    <!-- 考生明细表格 -->
+    <table>
+        <thead>
+            <tr>
+                <th>序号</th>
+                <th>姓名</th>
+                <th>性别</th>
+                <th>身份证号码</th>
+                <th>出生日期</th>
+                <th>准考证号</th>
+                <th>报考类别</th>
+                <th>毕业学校</th>
+                <th>联系电话</th>
+                <th>报名提交时间</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+</div>
+
+<script>
+const loginBox = document.getElementById('loginBox');
+const adminPanel = document.getElementById('adminPanel');
+const errTip = document.getElementById('errTip');
+const statBox = document.getElementById('statBox');
+const tableBody = document.getElementById('tableBody');
+// 和报名页统一数据库名称，公网同源共享全部数据
+const DB_NAME = "snlz_zs_enroll_db";
+const STORE_NAME = "student_record_store";
+
+// 打开数据库
+function openDB(){
+    return new Promise((resolve,reject)=>{
+        const req = indexedDB.open(DB_NAME,1);
+        req.onupgradeneeded = e=>{
+            const db = e.target.result;
+            if(!db.objectStoreNames.contains(STORE_NAME)){
+                db.createObjectStore(STORE_NAME,{keyPath:"id"});
+            }
+        };
+        req.onsuccess = e=>resolve(e.target.result);
+        req.onerror = e=>reject(e.target.error);
+    })
+}
+
+// 获取所有考生报名记录
+async function getAllStudentRecords(){
+    const db = await openDB();
+    const tx = db.transaction(STORE_NAME,"readonly");
+    const store = tx.objectStore(STORE_NAME);
+    const allData = await store.getAll();
+    db.close();
+    // 最新提交的数据排在表格最上方
+    return allData.sort((a,b)=>b.id - a.id);
+}
+
+// 登录账号密码校验
+document.getElementById('loginBtn').addEventListener('click', () => {
+    const account = document.getElementById('userAccount').value.trim();
+    const pwd = document.getElementById('userPwd').value.trim();
+    if (account === '思南县第六中学' && pwd === 'snlz@2012') {
+        loginBox.style.display = 'none';
+        adminPanel.style.display = 'block';
+        renderAllData();
+    } else {
+        errTip.style.display = 'block';
+        errTip.innerText = '账号或密码输入错误，请核对后重新输入';
+    }
+})
+
+// 渲染统计卡片、完整考生表格
+async function renderAllData() {
+    const list = await getAllStudentRecords();
+    statBox.innerHTML = '';
+    tableBody.innerHTML = '';
+
+    // 总报名人数卡片
+    statBox.innerHTML += `<div class="stat-card"><h4>总报名人数</h4><p>${list.length}</p></div>`;
+    // 六大特长分类统计
+    const typeCount = {音乐:0,美术:0,舞蹈:0,篮球:0,足球:0,田径:0};
+    list.forEach(item => typeCount[item.type]++);
+    for(let key in typeCount) {
+        statBox.innerHTML += `<div class="stat-card"><h4>${key}</h4><p>${typeCount[key]}人</p></div>`;
+    }
+    // 填充表格行数据
+    list.forEach((item, index) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${index + 1}</td>
+            <td>${item.name}</td>
+            <td>${item.sex}</td>
+            <td>${item.idcard}</td>
+            <td>${item.birth}</td>
+            <td>${item.zkzh}</td>
+            <td>${item.type}</td>
+            <td>${item.school}</td>
+            <td>${item.phone}</td>
+            <td>${item.submitTime}</td>
+        `;
+        tableBody.appendChild(tr);
+    })
+}
+
+// 一键导出标准.xlsx文件
+document.getElementById('downloadExcel').addEventListener('click', async () => {
+    const list = await getAllStudentRecords();
+    if(list.length === 0) {
+        alert('暂无任何考生报名记录，无法导出文件');
+        return;
+    }
+    // Excel表头
+    const excelHeader = ["序号","姓名","性别","身份证号码","出生日期","中考准考证号","报考类别","毕业学校","联系电话","报名提交时间"];
+    // 组装表格数据
+    const excelRows = list.map((item,i) => [
+        i+1, item.name, item.sex, item.idcard, item.birth, item.zkzh, item.type, item.school, item.phone, item.submitTime
+    ]);
+    // 生成xlsx文件
+    const workbook = XLSX.utils.book_new();
+    const worksheet = XLSX.utils.aoa_to_sheet([excelHeader, ...excelRows]);
+    XLSX.utils.book_append_sheet(workbook, worksheet, "自主招生报名数据");
+    XLSX.writeFile(workbook, "思南县第六中学自主招生报名汇总表.xlsx");
+})
+</script>
+</body>
+</html>

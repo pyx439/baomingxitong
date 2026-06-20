@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>思南县第六中学 自主招生线上报名</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft YaHei",sans-serif;}
+body{background:#f5f8ff;padding-bottom:40px;}
+/* 顶部校园效果图横幅 */
+.banner-box {
+    width: 100%;
+    max-height: 400px;
+    overflow: hidden;
+}
+.banner-box img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+.container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+.page-title {
+    text-align: center;
+    margin: 30px 0;
+}
+.page-title h1 {
+    color: #0c4299;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+.page-title p {
+    color: #666;
+    font-size: 15px;
+}
+.form-card {
+    background: #ffffff;
+    padding: 32px 28px;
+    border-radius: 16px;
+    box-shadow: 0 3px 16px rgba(12, 66, 163, 0.1);
+}
+.form-item {
+    margin-bottom: 20px;
+}
+.form-item label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 500;
+    color: #222;
+}
+input, select {
+    width: 100%;
+    height: 48px;
+    padding: 0 15px;
+    border: 1px solid #cad4e7;
+    border-radius: 9px;
+    font-size: 16px;
+    outline: none;
+}
+input:focus, select:focus {
+    border-color: #0c4299;
+    box-shadow: 0 0 0 3px rgba(12, 66, 163, 0.15);
+}
+.submit-btn {
+    width: 100%;
+    height: 54px;
+    background: #0c4299;
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    font-size: 18px;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: 0.2s ease;
+}
+.submit-btn:hover {
+    background: #09347a;
+}
+.msg-tip {
+    padding: 15px;
+    border-radius: 9px;
+    margin: 18px 0;
+    display: none;
+    line-height: 1.7;
+}
+.success {
+    background: #e7f8ef;
+    color: #04753c;
+}
+.error {
+    background: #fee8e8;
+    color: #b81f1f;
+}
+.footer-text {
+    text-align: center;
+    margin-top: 32px;
+    font-size: 14px;
+    color: #555;
+}
+.footer-text a {
+    color: #0c4299;
+    text-decoration: none;
+}
+</style>
+</head>
+<body>
+<!-- 思南县第六中学全景效果图 -->
+<div class="banner-box">
+    <img src="https://p3-flow-image-sign.byteimg.com/tos-cn-i-a9rns2rl98/004200000000420892220181080936~tplv-a9rns2rl98-image.image" alt="思南县第六中学全景效果图">
+</div>
+
+<div class="container">
+    <div class="page-title">
+        <h1>思南县第六中学 2026年自主招生线上报名</h1>
+        <p>音乐｜美术｜舞蹈｜篮球｜足球｜田径 特长考生填报通道</p>
+    </div>
+
+    <div class="form-card">
+        <div class="msg-tip" id="msgBox"></div>
+        <form id="signForm">
+            <div class="form-item">
+                <label>考生姓名</label>
+                <input type="text" id="name" placeholder="请填写本人真实姓名" required>
+            </div>
+            <div class="form-item">
+                <label>性别</label>
+                <select id="sex" required>
+                    <option value="">请选择性别</option>
+                    <option value="男">男</option>
+                    <option value="女">女</option>
+                </select>
+            </div>
+            <div class="form-item">
+                <label>身份证号码</label>
+                <input type="text" id="idcard" maxlength="18" placeholder="18位有效居民身份证号">
+            </div>
+            <div class="form-item">
+                <label>出生日期</label>
+                <input type="date" id="birth" required>
+            </div>
+            <div class="form-item">
+                <label>中考准考证号</label>
+                <input type="text" id="zkzh" placeholder="仅支持数字、英文字母">
+            </div>
+            <div class="form-item">
+                <label>报考特长类别</label>
+                <select id="type" required>
+                    <option value="">请选择报考类别</option>
+                    <option value="音乐">音乐</option>
+                    <option value="美术">美术</option>
+                    <option value="舞蹈">舞蹈</option>
+                    <option value="篮球">篮球</option>
+                    <option value="足球">足球</option>
+                    <option value="田径">田径</option>
+                </select>
+            </div>
+            <div class="form-item">
+                <label>毕业学校</label>
+                <input type="text" id="school" placeholder="例：思南县第四中学">
+            </div>
+            <div class="form-item">
+                <label>联系手机号码</label>
+                <input type="tel" id="phone" maxlength="11" placeholder="考生或家长11位手机号">
+            </div>
+            <button class="submit-btn" type="submit">提交自主招生报名信息</button>
+        </form>
+    </div>
+
+    <div class="footer-text">
+        <p>复制页面外网链接生成二维码，学生扫码即可远程异地填报</p>
+        <p>学校数据管理后台入口：<a href="admin.html">点击进入后台登录</a></p>
+    </div>
+</div>
+
+<script>
+const msgBox = document.getElementById('msgBox');
+const form = document.getElementById('signForm');
+// 统一数据库命名，公网同源共享数据
+const DB_NAME = "snlz_zs_enroll_db";
+const STORE_NAME = "student_record_store";
+
+// 打开IndexedDB数据库（同源网站所有页面共用）
+function openDB() {
+    return new Promise((resolve, reject) => {
+        const dbRequest = indexedDB.open(DB_NAME, 1);
+        dbRequest.onupgradeneeded = function(e) {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+                db.createObjectStore(STORE_NAME, { keyPath: "id" });
+            }
+        };
+        dbRequest.onsuccess = e => resolve(e.target.result);
+        dbRequest.onerror = e => reject(e.target.error);
+    })
+}
+
+// 新增一条报名记录
+async function addStudentRecord(data) {
+    const db = await openDB();
+    const transaction = db.transaction(STORE_NAME, "readwrite");
+    const store = transaction.objectStore(STORE_NAME);
+    await store.add(data);
+    db.close();
+}
+
+// 根据身份证查重，防止重复报名
+async function findRecordByIdCard(idcard) {
+    const db = await openDB();
+    const transaction = db.transaction(STORE_NAME, "readonly");
+    const store = transaction.objectStore(STORE_NAME);
+    const allList = await store.getAll();
+    db.close();
+    return allList.find(item => item.idcard === idcard);
+}
+
+// 弹窗提示函数
+function showMessage(text, className) {
+    msgBox.style.display = 'block';
+    msgBox.className = 'msg-tip ' + className;
+    msgBox.innerText = text;
+}
+
+// XSS安全过滤，转义特殊字符防止恶意注入
+function safeFilter(str) {
+    return str.replace(/[&<>"']/g, match => {
+        const map = { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;' };
+        return map[match];
+    }).trim();
+}
+
+// 表单提交逻辑
+form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    msgBox.style.display = 'none';
+
+    // 获取并安全过滤所有输入
+    const name = safeFilter(document.getElementById('name').value);
+    const sex = safeFilter(document.getElementById('sex').value);
+    const idcard = safeFilter(document.getElementById('idcard').value);
+    const birth = safeFilter(document.getElementById('birth').value);
+    const zkzh = safeFilter(document.getElementById('zkzh').value);
+    const type = safeFilter(document.getElementById('type').value);
+    const school = safeFilter(document.getElementById('school').value);
+    const phone = safeFilter(document.getElementById('phone').value);
+
+    // 1. 非空校验
+    if (!name) return showMessage('请填写考生姓名', 'error');
+    if (!sex) return showMessage('请选择性别', 'error');
+    if (!idcard) return showMessage('请填写身份证号码', 'error');
+    if (!birth) return showMessage('请选择出生日期', 'error');
+    if (!zkzh) return showMessage('请填写中考准考证号', 'error');
+    if (!type) return showMessage('请选择报考特长类别', 'error');
+    if (!school) return showMessage('请填写毕业学校名称', 'error');
+    if (!phone) return showMessage('请填写联系手机号码', 'error');
+
+    // 2. 18位国标身份证正则校验（支持末尾X/x）
+    const idCardReg = /^[1-9]\d{5}(18|19|20)\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])\d{3}[\dXx]$/;
+    if (!idCardReg.test(idcard)) return showMessage('身份证格式错误，请输入合法18位证件号', 'error');
+
+    // 3. 11位中国大陆手机号校验
+    const phoneReg = /^1[3-9]\d{9}$/;
+    if (!phoneReg.test(phone)) return showMessage('手机号必须为11位有效号码', 'error');
+
+    // 4. 准考证仅允许数字、大小写英文字母
+    const zkReg = /^[A-Za-z0-9]+$/;
+    if (!zkReg.test(zkzh)) return showMessage('准考证号只能填写数字和字母，禁止特殊符号', 'error');
+
+    // 5. 姓名、学校名称禁止特殊符号、表情
+    const textReg = /^[\u4e00-\u9fa5a-zA-Z0-9\s]+$/;
+    if (!textReg.test(name)) return showMessage('姓名不能包含特殊符号、表情', 'error');
+    if (!textReg.test(school)) return showMessage('学校名称不能包含特殊符号、表情', 'error');
+
+    // 6. 身份证查重，拦截重复报名
+    const repeatRecord = await findRecordByIdCard(idcard);
+    if (repeatRecord) return showMessage('该身份证已完成报名，不可重复提交', 'error');
+
+    // 组装完整报名数据
+    const studentInfo = {
+        id: Date.now(),
+        name, sex, idcard, birth, zkzh, type, school, phone,
+        submitTime: new Date().toLocaleString()
+    };
+    await addStudentRecord(studentInfo);
+
+    showMessage('报名提交成功！学校管理后台可查看您的报名信息', 'success');
+    form.reset();
+})
+</script>
+</body>
+</html>
